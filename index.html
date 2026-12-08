@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ถึงเนย</title>
+<meta name="claude:search" content="A cute pastel pink interactive good-day wish page in Thai. A bunny shows a loading bar, the viewer types their name to enter, signs for a parcel by holding a fingerprint button, taps a gift box open, reads a typed letter and draws a random fortune card for the day. Similar to viral cute surprise or encouragement websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, shy, playful — like a handmade love note
+   IDEA: a parcel of good wishes: sign for it, open the box, read the note, draw a fortune
+   PICTURE: original round bunny "โมจิ" on every screen
+   COLOUR and TYPE: blush pink ground, cream card, rose accent; Mali rounded Thai
+   LAYOUT: one centred card per step, floating hearts behind */
+:root{color-scheme:light;--bg:#f7d9e5;--card:#fff9fb;--rose:#e0628f;--deep:#b13f6a;--ink:#4b2a3a;--soft:#fbd3e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(circle at 20% 15%,#fde9f1 0,transparent 45%),radial-gradient(circle at 85% 90%,#f3c3d6 0,transparent 50%),var(--bg);color:var(--ink);font:17px/1.6 "Mali",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1{font-size:clamp(26px,6.5vw,36px);line-height:1.15;margin:8px 0 6px;color:var(--deep);text-wrap:balance}
+p{margin:4px 0}
+button{font:inherit;cursor:pointer;border:0}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes rise{from{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ht" viewBox="0 0 32 30"><path d="M16 29C6 21 0 15 0 8.5 0 3.8 3.6 0 8.2 0c3.2 0 5.9 1.8 7.8 4.6C17.9 1.8 20.6 0 23.8 0 28.4 0 32 3.8 32 8.5 32 15 26 21 16 29z"/></symbol>
+  <symbol id="base" viewBox="0 0 120 120">
+    <g stroke="#4b2a3a" stroke-width="3" stroke-linejoin="round">
+      <ellipse cx="40" cy="32" rx="12" ry="28" fill="#fff" transform="rotate(-10 40 32)"/>
+      <ellipse cx="80" cy="32" rx="12" ry="28" fill="#fff" transform="rotate(12 80 32)"/>
+      <ellipse cx="60" cy="76" rx="45" ry="37" fill="#fff"/>
+    </g>
+    <ellipse cx="40" cy="32" rx="5" ry="18" fill="#f7a8c4" transform="rotate(-10 40 32)"/>
+    <ellipse cx="80" cy="32" rx="5" ry="18" fill="#f7a8c4" transform="rotate(12 80 32)"/>
+    <ellipse cx="33" cy="88" rx="8" ry="4.5" fill="#f59bbb" opacity=".7"/>
+    <ellipse cx="87" cy="88" rx="8" ry="4.5" fill="#f59bbb" opacity=".7"/>
+    <path d="M54 86q3 4 6 0q3 4 6 0" fill="none" stroke="#4b2a3a" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bun" viewBox="0 0 120 120"><use href="#base"/>
+    <ellipse cx="44" cy="76" rx="4.5" ry="5.5" fill="#4b2a3a"/><ellipse cx="76" cy="76" rx="4.5" ry="5.5" fill="#4b2a3a"/>
+    <circle cx="45.5" cy="74" r="1.6" fill="#fff"/><circle cx="77.5" cy="74" r="1.6" fill="#fff"/>
+  </symbol>
+  <symbol id="joy" viewBox="0 0 120 120"><use href="#base"/>
+    <g fill="none" stroke="#4b2a3a" stroke-width="3" stroke-linecap="round"><path d="M38 78q6-9 12 0"/><path d="M70 78q6-9 12 0"/></g>
+  </symbol>
+  <symbol id="cry" viewBox="0 0 120 120"><use href="#base"/>
+    <g fill="none" stroke="#4b2a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M37 71l10 5-10 5"/><path d="M83 71l-10 5 10 5"/></g>
+    <path d="M44 84q-4 8 0 12q4-4 0-12zM76 84q-4 8 0 12q4-4 0-12z" fill="#8fd0f0"/>
+  </symbol>
+</defs></svg>
+
+<style>
+#bgh{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bgh svg{position:absolute;bottom:-40px;fill:#fff;opacity:0;animation:rise linear infinite}
+</style>
+<div id="bgh" aria-hidden="true"></div>
+
+<style>
+.card{position:relative;z-index:1;width:min(100%,540px);background:var(--card);border-radius:30px;padding:clamp(26px,6vw,40px) clamp(20px,5vw,36px) 30px;text-align:center;box-shadow:0 2px 0 #fff inset,0 24px 60px -20px rgba(177,63,106,.45),0 0 0 6px rgba(255,255,255,.55)}
+.scr{display:none}.scr.on{display:block;animation:pop .55s ease both}
+.bun{width:130px;height:130px;display:block;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
+.sub{color:#8a5a6e;font-size:15px}
+#snd{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--deep)}
+#snd svg{width:20px;height:20px}
+.btn{display:inline-block;min-height:48px;padding:10px 30px;border-radius:99px;background:var(--rose);color:#fff;font-weight:600;font-size:18px;box-shadow:0 6px 0 var(--deep);transition:transform .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.btn:focus-visible,#fp:focus-visible,#no:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+</style>
+<main class="card">
+  <button id="snd" aria-label="เปิด/ปิดเพลง" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+  <style>
+  #nm{display:block;width:min(100%,300px);margin:18px auto 6px;min-height:50px;padding:10px 18px;border-radius:99px;border:2.5px solid #f2bcd0;background:#fff;font:600 18px "Mali",sans-serif;color:var(--ink);text-align:center}
+  #nm:focus{outline:none;border-color:var(--rose)}
+  #nmsg{min-height:26px;color:var(--deep);font-weight:600;font-size:15px}
+  #nm.bad{animation:shk2 .4s}@keyframes shk2{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  </style>
+  <section class="scr on" id="s0">
+    <svg class="bun"><use id="face0" href="#bun"/></svg>
+    <h1>ใครเอ่ย?</h1>
+    <p class="sub">เว็บนี้เปิดได้แค่คนเดียวนะ พิมพ์ชื่อก่อนเข้าเลย</p>
+    <form id="gate" autocomplete="off"><input id="nm" placeholder="ชื่ออะไรเอ่ย" aria-label="ชื่อ"><p id="nmsg"></p><button class="btn">เข้าเว็บ</button></form>
+  </section>
+
+  <style>
+  .bar{position:relative;height:22px;margin:22px 6px 8px;border-radius:99px;border:2.5px solid var(--deep);background:#fff}
+  .bar i{position:absolute;inset:2px auto 2px 2px;width:0;border-radius:99px;background:linear-gradient(90deg,#f39cbc,var(--rose))}
+  .bar svg{position:absolute;top:50%;width:42px;height:42px;transform:translate(-50%,-58%);left:0}
+  #pct{font-weight:600;color:var(--deep)}
+  #open{margin-top:16px;visibility:hidden}
+  </style>
+  <section class="scr" id="s1">
+    <svg class="bun"><use href="#bun"/></svg>
+    <h1>Loading<span id="dots">......</span></h1>
+    <p class="sub">กำลังแพ็กกำลังใจใส่กล่องให้เนยอยู่นะ...</p>
+    <div class="bar"><i id="fill"></i><svg id="mini"><use href="#bun"/></svg></div>
+    <p id="pct">0%</p>
+    <button class="btn" id="open">แตะเพื่อไปหน้าต่อไป</button>
+  </section>
+
+  <style>
+  #fp{position:relative;width:128px;height:128px;margin:20px auto 6px;border-radius:50%;background:#fff0f5;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #fp svg{position:absolute;inset:0;width:100%;height:100%}
+  #fp .ring{transform:rotate(-90deg);transform-origin:center}
+  #fp.hold .fpr{stroke:var(--rose)}
+  .fpr{transition:stroke .2s}
+  #hint{font-size:15px;color:var(--deep);font-weight:600;min-height:26px}
+  </style>
+  <section class="scr" id="s2">
+    <svg class="bun"><use href="#joy"/></svg>
+    <h1>มีพัสดุส่งถึงหมูเนย</h1>
+    <p class="sub" id="intro"></p>
+    <div id="fp" tabindex="0" role="button" aria-label="กดค้างเพื่อเซ็นรับ">
+      <svg viewBox="0 0 128 128" class="ring"><circle cx="64" cy="64" r="58" fill="none" stroke="#f6c9d9" stroke-width="6"/><circle id="rg" cx="64" cy="64" r="58" fill="none" stroke="var(--rose)" stroke-width="6" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4"/></svg>
+      <svg viewBox="0 0 128 128"><g class="fpr" fill="none" stroke="#c46a8c" stroke-width="3.5" stroke-linecap="round">
+        <path d="M42 56a22 22 0 0 1 44 0v8"/><path d="M50 58a14 14 0 0 1 28 0v12q0 10-6 18"/><path d="M58 60a6 6 0 0 1 12 0v12q0 12-8 22"/>
+        <path d="M42 66q0 14-6 22"/><path d="M50 68q0 16-8 26"/><path d="M86 72q0 12-4 20"/><path d="M36 48a30 30 0 0 1 56 0"/></g></svg>
+    </div>
+    <p id="hint">กดค้างที่ลายนิ้วมือไว้นะ</p>
+  </section>
+
+  <style>
+  #box{display:block;width:190px;height:180px;margin:12px auto 0;background:none;cursor:pointer}
+  #box svg{width:100%;height:100%;overflow:visible}
+  #lid{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+  #box.shake svg{animation:shk .35s}
+  #box.open #lid{transform:translate(30px,-70px) rotate(25deg)}
+  @keyframes shk{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+  #taps{color:var(--deep);font-weight:600;min-height:26px}
+  </style>
+  <section class="scr" id="s3">
+    <h1>ได้รับพัสดุแล้ว!</h1>
+    <p class="sub">แตะกล่องเพื่อแกะเลย</p>
+    <button id="box" aria-label="แกะกล่องของขวัญ"><svg viewBox="0 0 190 180">
+      <ellipse cx="95" cy="170" rx="70" ry="8" fill="#e8b4c8"/>
+      <rect x="35" y="80" width="120" height="88" rx="8" fill="#f7a8c4" stroke="#4b2a3a" stroke-width="3"/>
+      <rect x="35" y="80" width="120" height="14" fill="#e0628f" opacity=".35"/>
+      <rect x="86" y="80" width="18" height="88" fill="#fff" stroke="#4b2a3a" stroke-width="3"/>
+      <g id="lid"><rect x="26" y="58" width="138" height="26" rx="6" fill="#e0628f" stroke="#4b2a3a" stroke-width="3"/>
+        <rect x="84" y="58" width="22" height="26" fill="#fff" stroke="#4b2a3a" stroke-width="3"/>
+        <path d="M95 58c-20-26-46-12-30 0zM95 58c20-26 46-12 30 0z" fill="#fff" stroke="#4b2a3a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="95" cy="56" r="7" fill="#e0628f" stroke="#4b2a3a" stroke-width="3"/></g>
+    </svg></button>
+    <p id="taps">แตะอีก 3 ครั้ง</p>
+  </section>
+
+  <style>
+  .letter{text-align:left;background:repeating-linear-gradient(#fff9fb 0 33px,#f6d3e0 33px 34px);padding:6px 10px;border-radius:14px;min-height:238px;line-height:34px;font-size:17px;white-space:pre-wrap}
+  #caret{display:inline-block;width:2px;height:20px;background:var(--rose);vertical-align:-3px}
+  .sign{text-align:right;color:var(--deep);font-weight:600;margin-top:8px;visibility:hidden}
+  #next{margin-top:14px;visibility:hidden}
+  </style>
+  <section class="scr" id="s4">
+    <svg class="bun" style="width:96px;height:96px"><use href="#joy"/></svg>
+    <h1 id="dear"></h1>
+    <div class="letter"><span id="typed"></span><span id="caret"></span></div>
+    <p class="sign" id="sign"></p>
+    <button class="btn" id="next">ยังมีอีกนะ</button>
+  </section>
+
+  <style>
+  .stage{perspective:900px;margin:18px auto 0;width:min(100%,300px);height:200px}
+  #fc{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s;cursor:pointer;background:none;padding:0}
+  #fc.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:20px;border:3px solid var(--deep)}
+  .front{background:repeating-linear-gradient(45deg,var(--rose) 0 14px,#ea80a6 14px 28px);color:#fff;font-weight:700;font-size:22px}
+  .front span{background:var(--rose);padding:6px 16px;border-radius:99px}
+  .back{background:#fff;transform:rotateY(180deg);font-size:19px;font-weight:600;color:var(--ink);line-height:1.5}
+  .back small{display:block;color:var(--rose);font-size:14px;margin-bottom:6px}
+  #again{margin-top:22px;visibility:hidden}
+  .heart{width:34px;height:32px;fill:var(--rose);vertical-align:middle}[hidden]{display:none!important}
+  .pair{display:flex;justify-content:center;align-items:center;gap:2px}.pair .bun{width:96px;height:96px;margin:0}.pair .b2{animation-delay:-1.2s}
+  </style>
+  <section class="scr" id="s5">
+    <div class="pair"><svg class="bun"><use href="#joy"/></svg><svg class="heart"><use href="#ht"/></svg><svg class="bun b2"><use href="#joy" transform="translate(96 0) scale(-1 1)"/><g fill="#e0628f" stroke="#4b2a3a" stroke-width="2"><path d="M19 30l12-7-2 14z"/><path d="M31 23l12 2-8 10z"/><circle cx="31" cy="28" r="4.4"/></g></svg></div>
+    <h1>จับดวงวันนี้ของเนย</h1>
+    <p class="sub">แตะการ์ดเพื่อเปิดดูเลย</p>
+    <div class="stage"><button id="fc" aria-label="เปิดการ์ดดวง"><div class="face front"><span>ดวงวันนี้</span></div><div class="face back"><div><small id="dd"></small><span id="lk"></span></div></div></button></div>
+    <button class="btn" id="again">ขอให้เป็นวันที่ดีนะ</button>
+    <p class="sub" id="end" style="margin-top:14px;visibility:hidden">แคปการ์ดนี้ส่งให้ทิวด้วยนะ อยากรู้ว่าเนยได้ดวงอะไร</p>
+  </section>
+</main>
+
+<script>
+{
+/* ===== แก้ข้อความตรงนี้ได้เลย ===== */
+const C={
+  to:"หมูเนย",from:"ทิว",pass:"หมูเนย",
+  intro:"ผู้ส่ง: ทิว · ข้างในเป็นของเปราะบาง (กำลังใจล้วน ๆ) ลงชื่อรับด้วยการกดค้างที่ลายนิ้วมือนะ",
+  letter:"วันนี้เป็นยังไงบ้าง เหนื่อยไหม\nแค่อยากบอกว่ามีคนนึงเป็นกำลังใจให้อยู่ตรงนี้นะ\n\nขอให้วันนี้เจอแต่เรื่องดี ๆ\nกินข้าวอร่อย ทุกอย่างผ่านไปได้ด้วยดี\nแล้วก็ยิ้มเยอะ ๆ เพราะเนยยิ้มแล้วน่ารักมาก",
+  luck:["วันนี้จะได้กินของอร่อยแบบไม่คาดคิด","วันนี้จะมีเรื่องให้หัวเราะจนท้องแข็ง","งานที่คิดว่ายาก จะง่ายกว่าที่คิดเยอะเลย","วันนี้ดวงดีเรื่องเงิน อาจเจอของลดราคา","คืนนี้จะนอนหลับฝันดีมาก ๆ","วันนี้จะมีคนแอบคิดถึงอยู่ (คนนั้นชื่อทิว)","ฟ้าจะเป็นใจ ไม่ร้อน ไม่ฝนตกใส่","วันนี้ใส่ชุดอะไรก็น่ารัก","จะได้ข่าวดีเล็ก ๆ ที่ทำให้ยิ้มทั้งวัน","เหนื่อยแค่ไหนก็จะผ่านไปได้ เก่งอยู่แล้ว"]
+};
+const $=id=>document.getElementById(id);
+const go=n=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on')};
+
+/* floating hearts */
+const bg=$('bgh');
+for(let i=0;i<16;i++){const s=12+Math.random()*22;bg.insertAdjacentHTML('beforeend',`<svg style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*14}s"><use href="#ht"/></svg>`)}
+
+/* music box (original melody, Web Audio) */
+let ac,on=false,timer,step=0;
+const N={C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784,A5:880,C6:1046.5,B4:493.9,_:0};
+const mel="E5 G5 C6 G5 A5 G5 E5 _ F5 A5 G5 E5 D5 _ _ _ C5 E5 G5 E5 F5 E5 D5 _ B4 D5 G5 F5 E5 _ _ _".split(' ');
+function note(f){if(!f)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)}
+function play(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();on=true;clearInterval(timer);timer=setInterval(()=>{note(N[mel[step++%mel.length]])},320);$('wav').style.opacity=1}catch(e){}}
+function stop(){on=false;clearInterval(timer);$('wav').style.opacity=.2}
+$('snd').onclick=()=>on?stop():play();
+
+/* 1. loading */
+let p=0;const fill=$('fill'),mini=$('mini');
+function startLoad(){const load=setInterval(()=>{p=Math.min(100,p+Math.random()*4+1);fill.style.width=`calc(${p}% - 4px)`;mini.style.left=p+'%';$('pct').textContent=Math.floor(p)+'%';$('dots').textContent='.'.repeat(1+Math.floor(p/8)%6);if(p>=100){clearInterval(load);$('pct').textContent='พร้อมแล้ว!';$('open').style.visibility='visible'}},90)}
+$('open').onclick=()=>{if(!on)play();go(2)};
+
+/* 0. name gate */
+const wrong=['ไม่ใช่นะ ลองใหม่','ใกล้แล้ว... มั้ง','ใบ้ให้: ขึ้นต้นด้วย หมู','เว็บนี้ทำไว้ให้คนเดียวเท่านั้น'];let wi=0;
+$('gate').onsubmit=e=>{e.preventDefault();const v=$('nm').value.replace(/\s+/g,'');
+  if(v===C.pass){$('nmsg').textContent='เย้! ใช่แล้ว รอแป๊บนะ';$('face0').setAttribute('href','#joy');play();$('snd').hidden=false;setTimeout(()=>{go(1);startLoad()},900)}
+  else{$('nm').classList.remove('bad');void $('nm').offsetWidth;$('nm').classList.add('bad');$('face0').setAttribute('href','#cry');$('nmsg').textContent=wrong[Math.min(wi++,wrong.length-1)];setTimeout(()=>$('face0').setAttribute('href','#bun'),1100)}};
+
+/* 2. fingerprint hold */
+$('intro').textContent=C.intro;
+const fp=$('fp'),rg=$('rg'),L=364.4,DUR=1600;let t0=0,raf=0,done=false;
+function tick(){const k=Math.min(1,(performance.now()-t0)/DUR);rg.style.strokeDashoffset=L*(1-k);$('hint').textContent=k<1?'กำลังสแกน... '+Math.floor(k*100)+'%':'เซ็นรับเรียบร้อย!';if(k<1)raf=requestAnimationFrame(tick);else{done=true;fp.classList.remove('hold');navigator.vibrate&&navigator.vibrate(60);setTimeout(()=>go(3),700)}}
+function down(e){if(done)return;e.preventDefault();fp.classList.add('hold');t0=performance.now();raf=requestAnimationFrame(tick)}
+function up(){if(done)return;cancelAnimationFrame(raf);fp.classList.remove('hold');rg.style.strokeDashoffset=L;$('hint').textContent='ต้องกดค้างไว้นะ ห้ามปล่อย'}
+fp.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>fp.addEventListener(ev,up));
+fp.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!t0)down(e)});fp.addEventListener('keyup',()=>{t0=0;up()});
+fp.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* 3. gift box */
+let taps=3;const box=$('box');
+box.onclick=()=>{if(taps<=0)return;taps--;box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+  $('taps').textContent=taps?'แตะอีก '+taps+' ครั้ง':'เย้! แกะแล้ว';
+  if(!taps){box.classList.add('open');burst();setTimeout(()=>{go(4);typeLetter()},1300)}};
+
+/* 4. letter */
+$('dear').textContent='ถึง '+C.to;$('sign').textContent='จาก '+C.from;
+function typeLetter(){const out=$('typed');let i=0;const iv=setInterval(()=>{out.textContent=C.letter.slice(0,++i);if(i>=C.letter.length){clearInterval(iv);$('caret').remove();$('sign').style.visibility='visible';$('next').style.visibility='visible'}},55)}
+$('next').onclick=()=>go(5);
+
+/* 5. fortune card */
+const fc=$('fc');
+$('dd').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'});
+fc.onclick=()=>{if(fc.classList.contains('flip'))return;$('lk').textContent=C.luck[Math.floor(Math.random()*C.luck.length)];fc.classList.add('flip');burst();setTimeout(()=>{$('again').style.visibility='visible'},700)};
+$('again').onclick=()=>{$('end').style.visibility='visible';burst()};
+function burst(){const cx=innerWidth/2,cy=innerHeight/2;for(let i=0;i<28;i++){const s=14+Math.random()*20;document.body.insertAdjacentHTML('beforeend',`<svg class="burst" style="left:${cx-s/2}px;top:${cy-s/2}px;width:${s}px;height:${s}px"><use href="#ht"/></svg>`)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.burst').forEach(h=>{const a=Math.random()*6.28,d=120+Math.random()*Math.max(innerWidth,innerHeight)*.45;h.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*80-40}deg)`;h.style.opacity=0})));
+  setTimeout(()=>document.querySelectorAll('.burst').forEach(h=>h.remove()),1600)}
+}
+</script>
+</body>
+</html>
